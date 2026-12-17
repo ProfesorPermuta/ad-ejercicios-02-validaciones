@@ -24,8 +24,8 @@ class Ejercicio4Test extends BaseWebTest {
     void idCero() throws Exception {
         mvc.perform(get("/api/users/0"))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$").isMap())
-                .andExpect(jsonPath("$").isNotEmpty());
+                .andExpect(jsonPath("$.errors").isMap())
+                .andExpect(jsonPath("$.errors").isNotEmpty());
     }
 
     @Test
@@ -33,8 +33,8 @@ class Ejercicio4Test extends BaseWebTest {
     void idNegativo() throws Exception {
         mvc.perform(get("/api/users/-5"))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$").isMap())
-                .andExpect(jsonPath("$").isNotEmpty());
+                .andExpect(jsonPath("$.errors").isMap())
+                .andExpect(jsonPath("$.errors").isNotEmpty());
     }
 
     @Test
@@ -50,7 +50,7 @@ class Ejercicio4Test extends BaseWebTest {
     void paginaNegativa() throws Exception {
         mvc.perform(get("/api/users").param("page", "-1"))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$").isMap())
-                .andExpect(jsonPath("$").isNotEmpty());
+                .andExpect(jsonPath("$.errors").isMap())
+                .andExpect(jsonPath("$.errors").isNotEmpty());
     }
 }

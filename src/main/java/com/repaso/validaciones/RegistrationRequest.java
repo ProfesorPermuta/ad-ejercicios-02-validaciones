@@ -8,10 +8,10 @@ package com.repaso.validaciones;
  *   password -> como mínimo 8 caracteres
  *   address  -> obligatoria y SE VALIDA TAMBIÉN su contenido (Ejercicio 3)
  */
-public record RegistrationDTO(
+public record RegistrationRequest(
         String username,
         String email,
         Integer age,
         String password,
-        AddressDTO address
+        AddressRequest address
 ) {}

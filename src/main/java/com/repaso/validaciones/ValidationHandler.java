@@ -4,7 +4,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /**
  * EJERCICIOS 2 y 4: escribe aquí los @ExceptionHandler que convierten
- * los errores de validación en un JSON {campo: mensaje}.
+ * los errores de validación en un ErrorResponse (mensajes por campo en errors).
  */
 @RestControllerAdvice
 public class ValidationHandler {

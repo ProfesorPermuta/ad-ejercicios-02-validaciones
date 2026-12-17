@@ -53,6 +53,6 @@ class Ejercicio3Test extends BaseWebTest {
         address(r).put("zipCode", "xx");
         postJson("/api/register", r)
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$['address.zipCode']").isNotEmpty());
+                .andExpect(jsonPath("$.errors['address.zipCode']").isNotEmpty());
     }
 }

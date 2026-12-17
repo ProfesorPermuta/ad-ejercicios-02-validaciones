@@ -5,7 +5,7 @@ package com.repaso.validaciones;
  *   city    -> obligatoria (no vacía ni en blanco)
  *   zipCode -> exactamente 5 dígitos
  */
-public record AddressDTO(
+public record AddressRequest(
         String city,
         String zipCode
 ) {}

@@ -22,11 +22,11 @@ class Ejercicio2Test extends BaseWebTest {
 
         postJson("/api/register", r)
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.username").isString())
-                .andExpect(jsonPath("$.username").isNotEmpty())
-                .andExpect(jsonPath("$.email").isNotEmpty())
-                .andExpect(jsonPath("$.age").isNotEmpty())
-                .andExpect(jsonPath("$.password").isNotEmpty());
+                .andExpect(jsonPath("$.errors.username").isString())
+                .andExpect(jsonPath("$.errors.username").isNotEmpty())
+                .andExpect(jsonPath("$.errors.email").isNotEmpty())
+                .andExpect(jsonPath("$.errors.age").isNotEmpty())
+                .andExpect(jsonPath("$.errors.password").isNotEmpty());
     }
 
     @Test
@@ -37,10 +37,10 @@ class Ejercicio2Test extends BaseWebTest {
 
         postJson("/api/register", r)
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.email").isNotEmpty())
-                .andExpect(jsonPath("$.username").doesNotExist())
-                .andExpect(jsonPath("$.age").doesNotExist())
-                .andExpect(jsonPath("$.password").doesNotExist());
+                .andExpect(jsonPath("$.errors.email").isNotEmpty())
+                .andExpect(jsonPath("$.errors.username").doesNotExist())
+                .andExpect(jsonPath("$.errors.age").doesNotExist())
+                .andExpect(jsonPath("$.errors.password").doesNotExist());
     }
 
     @Test
@@ -51,6 +51,6 @@ class Ejercicio2Test extends BaseWebTest {
 
         postJson("/api/register", r)
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.age").value(org.hamcrest.Matchers.not("must be greater than or equal to 18")));
+                .andExpect(jsonPath("$.errors.age").value(org.hamcrest.Matchers.not("must be greater than or equal to 18")));
     }
 }

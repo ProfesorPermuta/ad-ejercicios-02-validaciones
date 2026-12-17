@@ -16,7 +16,8 @@ class Ejercicio1Test extends BaseWebTest {
     void valido() throws Exception {
         postJson("/api/register", validRegistration())
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.username").value("ana"));
+                .andExpect(jsonPath("$.username").value("ana"))
+                .andExpect(jsonPath("$.password").doesNotExist());
     }
 
     @Test
